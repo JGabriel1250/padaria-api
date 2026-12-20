@@ -2,6 +2,7 @@ package com.jgabriel.padaria_api.service;
 
 import com.jgabriel.padaria_api.entites.Category;
 import com.jgabriel.padaria_api.repositories.CategoryRepository;
+import com.jgabriel.padaria_api.service.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +21,6 @@ public class CategoryService {
 
     public Category findById(Long id) {
         Optional<Category> obj = repository.findById(id);
-        return obj.orElseThrow(() -> new IllegalArgumentException("Categoria não encontrada. ID: " + id));
+        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
     }
 }

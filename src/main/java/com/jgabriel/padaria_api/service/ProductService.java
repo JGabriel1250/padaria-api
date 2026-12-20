@@ -2,6 +2,7 @@ package com.jgabriel.padaria_api.service;
 
 import com.jgabriel.padaria_api.entites.Product;
 import com.jgabriel.padaria_api.repositories.ProductRepository;
+import com.jgabriel.padaria_api.service.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +21,6 @@ public class ProductService {
 
     public Product findById(Long id) {
         Optional<Product> obj = repository.findById(id);
-        return obj.orElseThrow(() -> new IllegalArgumentException("Product not found. Id: " + id));
+        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
     }
 }

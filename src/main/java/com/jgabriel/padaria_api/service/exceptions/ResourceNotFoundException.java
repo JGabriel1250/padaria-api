@@ -1,7 +1,13 @@
-package com.jgabriel.padaria_api.service;
+package com.jgabriel.padaria_api.service.exceptions;
+
+import java.io.Serial;
 
 public class ResourceNotFoundException extends RuntimeException {
-    public ResourceNotFoundException(String message) {
-        super(message);
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public ResourceNotFoundException(Object id) {
+        super("Resource not found. Id " + id);
     }
 }

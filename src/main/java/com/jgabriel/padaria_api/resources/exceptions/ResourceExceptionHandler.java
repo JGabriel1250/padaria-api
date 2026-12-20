@@ -1,6 +1,6 @@
-package com.jgabriel.padaria_api.service.exceptions;
+package com.jgabriel.padaria_api.resources.exceptions;
 
-import com.jgabriel.padaria_api.resources.exceptions.StandardError;
+import com.jgabriel.padaria_api.service.exceptions.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
