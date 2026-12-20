@@ -23,7 +23,7 @@ public class Order implements Serializable {
     private Instant moment;
     private Integer status;
 
-    @OneToMany(mappedBy = "id.order")
+    @OneToMany(mappedBy = "id.order", fetch = FetchType.EAGER)
     private Set<OrderItem> items = new HashSet<>();
 
     public Order() {
