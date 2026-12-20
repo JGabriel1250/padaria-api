@@ -1,9 +1,8 @@
-@'
-# Padaria API
+﻿# Padaria API
 
-API RESTful em desenvolvimento com **Java**, **Spring Boot** e **JPA/Hibernate** para gerenciamento de uma padaria (categorias, produtos com controle de estoque e pedidos), aplicando arquitetura em camadas e mapeamento objeto-relacional com chave composta.
+API RESTful desenvolvida em **Java**, **Spring Boot** e **JPA/Hibernate** para gerenciamento de uma padaria (categorias, produtos com controle de estoque e pedidos), aplicando arquitetura em camadas, mapeamento objeto-relacional com chave composta e tratamento global de exceções.
 
-> **Status do projeto:** Em desenvolvimento — entidades, repositories e services concluídos. Próximos passos: camada `resource` (controllers REST), *database seeding* (`TestConfig`), tratamento global de exceções e deploy.
+> **Status do projeto:** **v1 concluída** (leitura de categorias, produtos e pedidos com *database seeding* automático no perfil `test` e tratamento padronizado de erros `404`). Próximos passos planejados: operações de escrita (`POST`, `PUT`, `DELETE`), validações de estoque e deploy.
 
 ---
 
@@ -14,8 +13,9 @@ API RESTful em desenvolvimento com **Java**, **Spring Boot** e **JPA/Hibernate**
 - **ORM:** Hibernate
 - **Gerenciador de Dependências:** Maven
 - **Bancos de Dados:**
-  - **H2 Database** (perfil `test` em memória com console web)
+  - **H2 Database** (perfil `test` em memória com *database seeding* automático via `TestConfig`)
   - **PostgreSQL** (perfil `prod` preparado via variáveis de ambiente)
+- **Servidor Embutido:** Apache Tomcat
 
 ---
 
@@ -58,7 +58,7 @@ classDiagram
         -Long id
         -Instant moment
         -Integer status
-        +total() Double
+        +getTotal() Double
     }
 
     class OrderStatus {
@@ -84,13 +84,24 @@ classDiagram
 
 ---
 
-## Endpoints Planejados (v1)
+## Endpoints Disponíveis (v1)
 
-| Recurso | Método | Rota | Descrição |
-| :--- | :--- | :--- | :--- |
-| Categorias | `GET` | `/categories` e `/categories/{id}` | Lista ou busca categorias por ID |
-| Produtos | `GET` | `/products` e `/products/{id}` | Lista ou busca produtos e seu saldo em estoque |
-| Pedidos | `GET` | `/orders` e `/orders/{id}` | Consulta pedidos com itens, status e valor total |
+| Recurso | Método | Rota | Descrição | Status de Sucesso |
+| :--- | :--- | :--- | :--- | :--- |
+| Categorias | `GET` | `/categories` | Lista todas as categorias cadastradas | `200 OK` |
+| Categorias | `GET` | `/categories/{id}` | Busca uma categoria específica por ID | `200 OK` |
+| Produtos | `GET` | `/products` | Lista todos os produtos e seu saldo em estoque | `200 OK` |
+| Produtos | `GET` | `/products/{id}` | Busca um produto específico por ID | `200 OK` |
+| Pedidos | `GET` | `/orders` | Lista todos os pedidos com itens, status e valor total | `200 OK` |
+| Pedidos | `GET` | `/orders/{id}` | Busca um pedido específico por ID | `200 OK` |
+
+---
+
+## Tratamento de Exceções
+
+A API utiliza `@ControllerAdvice` (`ResourceExceptionHandler`) para interceptar falhas e retornar respostas JSON padronizadas (`StandardError` com `timestamp`, `status`, `error`, `message` e `path`):
+
+- **`404 Not Found` (`ResourceNotFoundException`):** lançado nos services quando o ID solicitado não existe no banco de dados.
 
 ---
 
@@ -108,15 +119,15 @@ classDiagram
    cd padaria-api
    ```
 
-2. Execute a aplicação com o perfil `test` ativo (padrão no `application.properties`):
+2. Execute a aplicação com o perfil `test` ativo (padrão no `application.properties`, já populando o banco automaticamente via `TestConfig`):
    ```bash
    ./mvnw spring-boot:run
    ```
    *(No Windows, use `mvnw.cmd spring-boot:run`.)*
 
-3. Acesse o console do banco H2:
-   - **URL:** `http://localhost:8080/h2-console`
-   - **JDBC URL:** `jdbc:h2:mem:padariadb`
-   - **User Name:** `sa`
-   - **Password:** *(em branco)*
-'@ | Set-Content -Path README.md -Encoding UTF8
+3. Acesse os recursos:
+   - **API Base:** `http://localhost:8080`
+   - **Console do Banco H2:** `http://localhost:8080/h2-console`
+     - **JDBC URL:** `jdbc:h2:mem:padariadb`
+     - **User Name:** `sa`
+     - **Password:** *(em branco)*
